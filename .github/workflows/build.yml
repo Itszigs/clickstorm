@@ -11,9 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build app and DMG
-        run: bash build.sh
+        run: bash "$(find . -name build.sh -not -path './.git/*' | head -n 1)"
       - name: Upload DMG
         uses: actions/upload-artifact@v4
         with:
           name: AutoClicker-dmg
-          path: AutoClicker.dmg
+          path: "**/AutoClicker.dmg"
