@@ -1,0 +1,19 @@
+name: Build DMG
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build app and DMG
+        run: bash build.sh
+      - name: Upload DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: AutoClicker-dmg
+          path: AutoClicker.dmg
